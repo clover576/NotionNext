@@ -79,16 +79,6 @@ function generateLocalesSitemap(link, allPages, locale) {
       loc: buildSitemapLoc({
         baseUrl: normalizedLink,
         locale: normalizedLocale,
-        slug: 'rss/feed.xml'
-      }),
-      lastmod: dateNow,
-      changefreq: 'daily',
-      priority: '0.7'
-    },
-    {
-      loc: buildSitemapLoc({
-        baseUrl: normalizedLink,
-        locale: normalizedLocale,
         slug: 'search'
       }),
       lastmod: dateNow,
@@ -111,7 +101,7 @@ function generateLocalesSitemap(link, allPages, locale) {
     allPages
       ?.filter(p => p.status === BLOG.NOTION_PROPERTY_NAME.status_publish)
       // 过滤掉外部链接(http开头)和锚点链接(#开头)
-      ?.filter(p => p.slug && !p.slug.startsWith('http') && !p.slug.startsWith('#'))
+      ?.filter(p => p.slug && !p.slug.startsWith('http') && !p.slug.startsWith('#') && !/^(rss\/|feed(\.|$)|sitemap)/.test(p.slug))
       ?.map(post => {
         const loc = buildSitemapLoc({
           baseUrl: normalizedLink,
