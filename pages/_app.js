@@ -88,8 +88,11 @@ const MyApp = ({ Component, pageProps }) => {
   const content = (
     <AppErrorBoundary>
       <GlobalContextProvider {...pageProps}>
+        {/* SEO must stay outside the dynamically-loaded theme layout:
+            next/head inside it is not collected during SSG for list pages,
+            leaving the homepage without title/meta/canonical. */}
+        <SEO {...pageProps} />
         <GLayout {...pageProps}>
-          <SEO {...pageProps} />
           <Component {...pageProps} />
         </GLayout>
         <PWAInstaller NOTION_CONFIG={pageProps?.NOTION_CONFIG} />

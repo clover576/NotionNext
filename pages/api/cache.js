@@ -10,8 +10,11 @@ export default function handler(req, res) {
     return res.status(405).json({ status: 'error', message: 'Method not allowed' })
   }
 
-  const token = process.env.CACHE_REVALIDATION_TOKEN
-  if (token && req.headers.authorization !== `Bearer ${token}`) {
+  const token =
+    process.env.CACHE_REVALIDATION_TOKEN || process.env.REVALIDATION_TOKEN
+  // Fail closed: without a configured token the endpoint must not be callable
+  // by anyone (CVE-2026-101004).
+  if (!token || req.headers.authorization !== `Bearer ${token}`) {
     return res.status(401).json({ status: 'error', message: 'Unauthorized' })
   }
 

@@ -58,7 +58,8 @@ async function generateRssContent() {
 
   const TITLE = siteInfo?.title || BLOG.AUTHOR
   const DESCRIPTION = siteInfo?.description || BLOG.BIO
-  const LINK = siteInfo?.link || BLOG.LINK
+  // Canonical domain from blog.config, not the Notion site link (old domain).
+  const LINK = String(BLOG.LINK || '').replace(/\/+$/, '')
   const AUTHOR = NOTION_CONFIG?.AUTHOR || BLOG.AUTHOR
   const LANG = NOTION_CONFIG?.LANG || BLOG.LANG
   const year = new Date().getFullYear()
@@ -66,7 +67,7 @@ async function generateRssContent() {
   const feed = new Feed({
     title: TITLE,
     description: DESCRIPTION,
-    link: LINK,
+    link: `${LINK}/`,
     language: LANG,
     favicon: `${LINK}/favicon.png`,
     copyright: `All rights reserved ${year}, ${AUTHOR}`,

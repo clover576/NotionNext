@@ -62,7 +62,13 @@ const SEO = props => {
   }
   if (meta) {
     url = createSiteUrl(url, meta.slug) || url
-    image = getAbsoluteImageUrl(meta.image || '/bg_image.jpg', LINK)
+    // Notion's stock page covers (e.g. the NASA default) are not site
+    // branding; fall back to the site's own generated OG image.
+    const rawImage =
+      meta.image && !String(meta.image).includes('notion.so/images/page-cover')
+        ? meta.image
+        : '/api/og'
+    image = getAbsoluteImageUrl(rawImage, LINK)
   }
   const TITLE = siteConfig('TITLE')
   const title = meta?.title || TITLE
@@ -253,8 +259,6 @@ const SEO = props => {
       {hasGoogleFontsUrl && (
         <link rel='dns-prefetch' href='//fonts.googleapis.com' />
       )}
-      <link rel='dns-prefetch' href='//www.google-analytics.com' />
-      <link rel='dns-prefetch' href='//www.googletagmanager.com' />
       {hasGoogleFontsUrl && (
         <link
           rel='preconnect'
