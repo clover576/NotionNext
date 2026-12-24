@@ -43,7 +43,13 @@ const Catalog = ({ post }) => {
       const index = post?.toc?.findIndex(
         obj => uuidToId(obj.id) === currentSectionId
       )
-      tRef?.current?.scrollTo({ top: 28 * index, behavior: 'smooth' })
+      // 目录容器滚动是增强效果，失败不能拖垮整页（部分 WebView 无 Element.scrollTo）
+      try {
+        tRef?.current?.scrollTo?.({
+          top: Math.max(0, 28 * index),
+          behavior: 'smooth'
+        })
+      } catch (e) {}
     }, throttleMs)
 
     window.addEventListener('scroll', actionSectionScrollSpy, { passive: true })
