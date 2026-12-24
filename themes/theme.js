@@ -107,7 +107,7 @@ const scheduleFixThemeDOM = (delay = 120) => {
 
 async function importThemeConfig(themeFolderName) {
   try {
-    const mod = await import(`@/themes/${themeFolderName}`)
+    const mod = await import('@/themes/simple') // 瘦身：只打包 simple 主题
     return getThemeExport(mod, 'THEME_CONFIG')
   } catch (err) {
     console.error(`Failed to load theme config "${themeFolderName}":`, err)
@@ -117,7 +117,7 @@ async function importThemeConfig(themeFolderName) {
 
 async function importThemeLayout(themeFolderName, layoutName) {
   try {
-    const mod = await import(`@/themes/${themeFolderName}`)
+    const mod = await import('@/themes/simple') // 瘦身：只打包 simple 主题
     return (
       getThemeExport(mod, layoutName) ||
       getThemeExport(mod, 'LayoutSlug') ||

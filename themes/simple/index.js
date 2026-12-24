@@ -13,11 +13,6 @@ import BlogPostBar from './components/BlogPostBar'
 import CONFIG from './config'
 import { Style } from './style'
 
-const AlgoliaSearchModal = dynamic(
-  () => import('@/components/AlgoliaSearchModal'),
-  { ssr: false }
-)
-
 // 主题组件
 const BlogListScroll = dynamic(() => import('./components/BlogListScroll'), {
   ssr: false
@@ -31,7 +26,6 @@ const ArticleLock = dynamic(() => import('./components/ArticleLock'), {
 const ArticleInfo = dynamic(() => import('./components/ArticleInfo'), {
   ssr: false
 })
-const Comment = dynamic(() => import('@/components/Comment'), { ssr: false })
 const ArticleAround = dynamic(() => import('./components/ArticleAround'), {
   ssr: false
 })
@@ -124,8 +118,6 @@ const LayoutBase = props => {
           <JumpToTopButton />
         </div>
 
-        {/* 搜索框 */}
-        <AlgoliaSearchModal cRef={searchModal} {...props} />
 
         <Footer {...props} />
       </div>
@@ -252,7 +244,6 @@ const LayoutSlug = props => {
           )}
 
           {/* 评论区 */}
-          <Comment frontMatter={post} />
         </div>
       )}
     </>
