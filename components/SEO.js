@@ -386,16 +386,21 @@ const getSEOMeta = (props, router, locale) => {
   const { post, siteInfo, tag, category, page } = props
   const keyword = router?.query?.s
 
-  const TITLE = siteConfig('TITLE')
   switch (router.route) {
-    case '/':
+    case '/': {
+      // 首页标题只拼短后缀，不拼整段简介：简介本身以站名开头，
+      // 拼整段会变成「CloverHub | CloverHub 每天……」重复。
+      const tagline = siteConfig('HOME_TITLE_TAGLINE')
       return {
-        title: `${siteInfo?.title} | ${siteInfo?.description}`,
+        title: tagline
+          ? `${siteInfo?.title} | ${tagline}`
+          : `${siteInfo?.title}`,
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: '',
         type: 'website'
       }
+    }
     case '/archive':
       return {
         title: `${locale.NAV.ARCHIVE} | ${siteInfo?.title}`,
@@ -449,7 +454,7 @@ const getSEOMeta = (props, router, locale) => {
     case '/search/[keyword]/page/[page]':
       return {
         title: `${keyword || ''}${keyword ? ' | ' : ''}${locale.NAV.SEARCH} | ${siteInfo?.title}`,
-        description: TITLE,
+        description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: 'search/' + (keyword || ''),
         type: 'website'
