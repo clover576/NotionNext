@@ -388,13 +388,9 @@ const getSEOMeta = (props, router, locale) => {
 
   switch (router.route) {
     case '/': {
-      // 首页标题只拼短后缀，不拼整段简介：简介本身以站名开头，
-      // 拼整段会变成「CloverHub | CloverHub 每天……」重复。
-      const tagline = siteConfig('HOME_TITLE_TAGLINE')
+      // 首页标题就是站点标题本身（blog.config.js 的 TITLE），不再拼品牌前缀。
       return {
-        title: tagline
-          ? `${siteInfo?.title} | ${tagline}`
-          : `${siteInfo?.title}`,
+        title: `${siteInfo?.title}`,
         description: `${siteInfo?.description}`,
         image: `${siteInfo?.pageCover}`,
         slug: '',

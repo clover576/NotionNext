@@ -70,8 +70,8 @@ export default function handler() {
             }}
           />
         </div>
-        <div style={{ fontSize: 96, fontWeight: 800, marginTop: 36, letterSpacing: 1 }}>
-          CloverHub
+        <div style={{ fontSize: 64, fontWeight: 800, marginTop: 36, letterSpacing: 1 }}>
+          X与谷歌新闻技术资讯中文精选
         </div>
         <div style={{ fontSize: 34, marginTop: 18, color: '#b9f4d8' }}>
           Tech news from X &amp; Google News, curated in Chinese
