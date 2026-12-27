@@ -1,7 +1,7 @@
 {
-  "name": "NotionNext Blog",
-  "short_name": "NotionNext",
-  "description": "A blog powered by NotionNext",
+  "name": "X与谷歌新闻技术资讯中文精选",
+  "short_name": "X与谷歌新闻技术资讯中文精选",
+  "description": "每天从 X 与谷歌新闻采集人工智能、开源项目和开发工具等技术资讯，筛选后译成中文、整理成短文发布，每天更新数条，帮你用几分钟看清当天值得关注的新工具、新项目和行业新动态。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
