@@ -480,11 +480,20 @@ const getSEOMeta = (props, router, locale) => {
       const category = Array.isArray(post?.category)
         ? post?.category?.[0]
         : post?.category
+      // 友链/关于是单页，Notion 摘要只有一句模板话，meta 描述在代码里覆盖
+      // （同 blog.config.js 站名/简介的代码优先做法）；文章摘要不走这里。
+      const PAGE_DESCRIPTION_OVERRIDES = {
+        links:
+          '本站的友情链接页：X与谷歌新闻技术资讯中文精选由 Clover 维护，每天从 X 与谷歌新闻筛选人工智能、开源项目和开发工具等技术资讯，译成中文整理发布。欢迎同类技术站点互换友链，互相认识、交流分享。',
+        about:
+          '关于本站与作者 Clover：这里每天定时采集 X 与谷歌新闻上的技术资讯，筛选人工智能、开源项目、服务器与开发工具等值得关注的内容，译成中文短文发布，并公开采集定位、信源节奏与质量门槛规则。'
+      }
       return {
         title: post
           ? `${post?.title} | ${siteInfo?.title}`
           : `${siteInfo?.title} | loading`,
-        description: post?.summary,
+        description:
+          PAGE_DESCRIPTION_OVERRIDES[post?.slug] || post?.summary,
         type: post?.type,
         slug: post?.slug,
         image: post?.pageCoverThumbnail || `${siteInfo?.pageCover}`,
